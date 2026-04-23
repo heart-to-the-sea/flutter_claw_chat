@@ -1,0 +1,41 @@
+{
+  "id": "openclaw-flutter-chat-bridge",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "用于 Flutter 调用插件路由的密钥（Authorization: Bearer <key>）。安装后请务必配置。"
+      },
+      "defaultAgentId": {
+        "type": "string",
+        "default": "main",
+        "description": "默认运行的 OpenClaw agent"
+      },
+      "defaultModelRef": {
+        "type": "string",
+        "description": "默认模型，格式 provider/model，例如 minimax/MiniMax-M2.7"
+      },
+      "routePrefix": {
+        "type": "string",
+        "default": "/plugins/flutter-chat",
+        "description": "插件 HTTP 路由前缀"
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 300000,
+        "default": 90000,
+        "description": "单次 agent 执行超时时间（毫秒）"
+      },
+      "pairingTtlSec": {
+        "type": "integer",
+        "minimum": 30,
+        "maximum": 3600,
+        "default": 300,
+        "description": "二维码配对令牌有效期（秒）"
+      }
+    }
+  }
+}
